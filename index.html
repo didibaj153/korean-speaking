@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국어 말하기</title>
+</head>
+<body>
+<p id="m" style="font:16px sans-serif;padding:24px">불러오는 중입니다…</p>
+<script>
+var API = "https://script.google.com/macros/s/AKfycbyrPCelXRqBZnTGgVZsHuUnSxXvWEq9Cfxr3H_nb6ibtuiBJq1eL0KXoo8JZMGSP4ExqA/exec";
+fetch(API + "?raw=1").then(function (r) { return r.text(); }).then(function (h) {
+  h = h.split("__API__").join(API);
+  document.open(); document.write(h); document.close();
+}).catch(function (e) {
+  document.getElementById("m").textContent = "연결 오류입니다. 새로 고침 하세요. " + e;
+});
+</script>
+</body>
+</html>
